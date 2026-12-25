@@ -126,6 +126,18 @@ fn project_card(
   ])
 }
 
+fn service_card(number: String, title: String, description: String) -> element.Element(Msg) {
+  html.div([attribute.class("project-card")], [
+    html.div([attribute.class("project-copy")], [
+      html.div([attribute.class("project-title-row")],[
+        html.span([attribute.class("visual-index")], [element.text(number)]),
+        html.h3([], [element.text(title)]),
+      ]),
+      html.p([], [element.text(description)]),
+    ]),
+  ])
+} 
+
 fn view_route(route: Route) -> element.Element(Msg) {
   case route {
     Home ->
@@ -146,8 +158,9 @@ fn view_route(route: Route) -> element.Element(Msg) {
               ]),
               html.p([attribute.class("hero-description")], [
                 element.text(
-                  "Studio Greg is a digital product development studio. 
-                  We're ready to launch your next custom application, platform, or feature."
+                  "Studio Greg helps small startups and studios move to AWS and build
+                  the platform beneath their products: infrastructure as code, deployment 
+                  pipelines, and developer tooling."
                 ),
               ]),
               html.div([attribute.class("hero-actions")], [
@@ -223,18 +236,9 @@ fn view_route(route: Route) -> element.Element(Msg) {
               ]),
             ]),
             html.div([attribute.class("project-grid")], [
-              project_card(
-                "01",
-                "Inspection Demo",
-                "A WASM-powered, offline inspector.",
-                "visual-blue",
-              ),
-              project_card(
-                "02",
-                "Project 2",
-                "A portfolio showcase.",
-                "visual-coral",
-              ),
+              service_card("01", "Migrate", "Assessment, migration plan, infrastructure as code, cutover, and a handover plan."),
+              service_card("02", "Build", "Deployment pipelines, observability, and developer tooling."),
+              service_card("03", "Scale", "Continuous development for infrastructure upkeep, tooling, and new feature builds.")
             ]),
           ]),
         ]),
